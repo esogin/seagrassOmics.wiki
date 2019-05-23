@@ -1,0 +1,91 @@
+## Visualize binning results 
+## EM Sogin
+## Created May 19,2019
+## Updated: May 23, 2019
+
+Description: Visaulize binning results with both GB tools to get cov. by gc stats and differential coverage. Also, experiment with anvio to see wha this tool can help with in terms of analyses. 
+
+This page will focus on different ways to try to visualize bins from sediment metagenomes. 
+
+1. With gbtools
+2. With Anvio
+
+### 1. With gbtools
+
+Goal is to create differential coverage plots between inside and the edge of the seagrass meadows to better understand which MAGs are more abundant inside the meadow. Also, we can create gc - coverage plots colored by bin. 
+
+First we need to prep the files for gbtools using the ```parse_bin_fasta_files.pl``` script that is part of the gbtools package. This works really well if you have a list of bins (file names) and bin ids. I split the lists up by high taxonomic groups to facilitate visualization so we are not trying to plot all bins at once. 
+
+general call: 
+``` ~/tools/genome-bin-tools-master/accessory_scripts/parse_bin_fasta_files.pl -i archaea.bins -o archaea.bins.table.tsv ```
+
+We also need to reformat covstats files from the mapping. See gbtools [wiki](https://github.com/kbseah/genome-bin-tools) on best practices. 
+
+Then we can start R and run the following commands for each bin set: 
+
+```R
+library(gbtools)
+files<-list.files(pattern="*COVSTATS", recursive=T, include.dirs=T)
+#Import covstats files 
+d <- gbt(covstats=c("covstats/3847_A_COVSTATS", "covstats/3847_B_COVSTATS", "covstats/3847_C_COVSTATS","covstats/3847_D_COVSTATS","covstats/3847_E_COVSTATS", "covstats/3847_F_COVSTATS","covstats/3847_G_COVSTATS", "covstats/3847_H_COVSTATS","covstats/3847_I_COVSTATS"))
+summary(d)
+d.bins.archaea<-importBins(x=d, file="data/archaea.bins.table.tsv", to.list=T)
+
+libs<-c('3847_A','3847_B','3847_C','3847_D','3847_E','3847_F','3847_G','3847_H','3847_I') 
+
+bl<-list(d.bins.acido,d.bins.actino, d.bins.alpha, d.bins.alpha.kilo,d.bins.alpha.rhizo,d.bins.alpha.rhodo,d.bins.archaea,d.bins.bact,d.bins.desulfo,d.bins.gamma.gr1,d.bins.gamma.gr2,d.bins.gamma.gr3,d.bins.gamma.gr4,d.bins.gamma.pseudomonadales,d.bins.myo,d.bins.other,d.bins.other2)
+lists<-c('acido','actino','alpha','alpha.kilo', 'alpha.rhizo','alpha.rhodo','archaea','bacteroida','desulfobacteria','gamma_gr1','gamma_gr2','gamma_gr3','gamma_gr4','gamma_pseudomonadales', 'myxococcota','other','other2')
+
+# Create plots for all lists --> inspect plots
+for (l in 1:length(bl)){
+pdf(file=paste("gc_cov_plot_",lists[l],sep='',".pdf"),width=15, height=15)
+par(mfrow=c(3,3))
+	for(i in 1:9){
+		multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=i,cutoff=10000, main=libs[i],legend=T, ylim=c(0.0001,1E3))
+	}
+	dev.off()
+}
+
+#Do differential coverage plots for all bins
+
+for (l in 1:length(bl)){
+pdf(file=paste("diff_cov_plot_",lists[l],sep='',".pdf"),width=15, height=15)
+par(mfrow=c(3,3))
+#Edge slice 4
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(4,7),cutoff=10000,legend=F, ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(4,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(4,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+#Edge slice 5
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(5,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(5,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(5,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+#Edge Slice 6
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,9),cutoff=10000,legend=T,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+dev.off()
+}
+```
+
+I used for loops to plot all libraries for each set of bins to make life a bit easier. 
+
+**Overall impression:**
+
+1. I identified 25 bins that showed higher abundance inside then at the edge of the meadow
+2. These are really hard to plot all at once, need a different method to make it work. 
+
+Options: 
+
+1. Try Vizbin [here](http://claczny.github.io/VizBin/)
+2. Try anvio (see below for implementation)
+
+
