@@ -1,4 +1,4 @@
-# Gene Catalog Approach 
+## Gene Catalog Approach 
 ## EM Sogin 
 ## Created: May 19, 2019
 ## Updated: May 23, 2019
@@ -52,7 +52,7 @@ After I have the annotations:
 Download and format cazyme database from stratch. Use the "old" database ([dbcan2 download](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/))form the web page and follow instructions here - [dbCAN2 readme](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/readme.txt) 
 
 The database used is 
-> # dbCAN HMMdb release 7.0 # 08/25/2018
+>  dbCAN HMMdb release 7.0  08/25/2018
 
 After running, parse output to only include values that have E-value < 1e-18 and coverage > 0.35 as suggested for bacteria. Different enzyme classes also have different best thresholds. 
 
