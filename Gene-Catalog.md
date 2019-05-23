@@ -30,3 +30,20 @@ prodigal -i clusters/clusters_rep_seq.fasta -o genes/coords.gbk  -a genes/orfs.f
 
 ## 2. Annotation 
 
+This I am struggling with the most. 
+I am currently running Prokka, but I worry this will take a long time. 
+
+A meta genome prokka call
+```prokka clusters_rep_seq.fasta --outdir result --metagenome --cpus 48 --mincontiglen 500```
+
+
+Instead, I would like to implement the CAZy database comparison. However, run dbcan fails on my dataset (too big), the hmmscaner appears to have worked but I am a bit concerned about the error message in the log file (```Error: Unexpected error 6 in opening hmm file caZy/dbCAN-fam-HMMs.txt.```)
+
+Next steps in getting annotations: 
+
+1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch. 
+2. Also compare gene library to other database (e.g., transporter database)
+
+After I have the annotations: 
+3. Assign gene calls to fasta headers in gene library (help???)
+
