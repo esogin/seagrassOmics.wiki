@@ -5,7 +5,7 @@
 
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
-**This page is divided into several parts: **
+**This page is divided into several parts:**
 1. Dereplicate sequences, cluster sequences, call genes
 2. Annotation 
 3. Remapping 
@@ -36,14 +36,30 @@ I am currently running Prokka, but I worry this will take a long time.
 A meta genome prokka call
 ```prokka clusters_rep_seq.fasta --outdir result --metagenome --cpus 48 --mincontiglen 500```
 
-
 Instead, I would like to implement the CAZy database comparison. However, run dbcan fails on my dataset (too big), the hmmscaner appears to have worked but I am a bit concerned about the error message in the log file (```Error: Unexpected error 6 in opening hmm file caZy/dbCAN-fam-HMMs.txt.```)
 
 Next steps in getting annotations: 
+(My Plan)
 
-1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch. 
-2. Also compare gene library to other database (e.g., transporter database)
+2.1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch. 
+2.2. Also compare gene library to other database (e.g., transporter database)
 
 After I have the annotations: 
-3. Assign gene calls to fasta headers in gene library (help???)
+2.3. Assign gene calls to fasta headers in gene library (help???)
 
+### 2.1 re-implement annotations with cazymes
+
+Download and format cazyme database from stratch. Use the "old" database ([dbcan2 download](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/))form the web page and follow instructions here - [dbCAN2 readme](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/readme.txt) 
+
+The database used is 
+> # dbCAN HMMdb release 7.0 # 08/25/2018
+
+After running, parse output to only include values that have E-value < 1e-18 and coverage > 0.35 as suggested for bacteria. Different enzyme classes also have different best thresholds. 
+
+> ** We have also performed evaluation for the five CAZyme classes separately, which suggests that the best threshold varies for different CAZyme classes (please see http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4132414/ for details). Basically to annotate GH proteins, one should use a very relax coverage cutoff or the sensitivity will be low (Supplementary Tables S4 and S9); (ii) to annotate CE families a very stringent E-value cutoff and coverage cutoff should be used; otherwise the precision will be very low due to a very high false positive rate (Supplementary Tables S5 and S10)
+
+general call: 
+
+```bash
+hmmscan --domtblout cazy.out.dm db/dbCAN-fam-HMMs.txt --cpu 24 orfs.faa > cazy.out 
+```
