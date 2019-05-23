@@ -83,10 +83,9 @@ I used for loops to plot all libraries for each set of bins to make life a bit e
 1. I identified 25 bins that showed higher abundance inside then at the edge of the meadow
 2. These are really hard to plot all at once, need a different method to make it work. 
 
-**new idea!**
+**New idea!**
 
-One idea: plot contig coverage for each bin of interest across libraries using a violin plot with ggplot2
-
+Plot contig coverage for each bin of interest across libraries using a violin plot with ggplot2
 Still take advantage of the info learned above with gbtools and the bin parser script developed by Brandon. 
 
 workflow:
@@ -123,8 +122,37 @@ write.csv(covstats2,'results/annotated_covstats.csv')
 ```
 
 
-Options: 
 
-1. Try Vizbin [here](http://claczny.github.io/VizBin/)
+Other Options: 
+
+1. Try Vizbin [here](http://claczny.github.io/VizBin/) (but not really what I want... just saying)
 2. Try anvio (see below for implementation)
 
+
+### 2. With Anvio
+
+Basically this takes some time to adapt and will need to figure out a way to get across the ssh but not impossible. Keep working on in background
+
+```bash
+conda activate anvio5
+#Reformat fasta file of contigs and remove contigs with length less then 1000
+#Keep bin names the same so that we can import other mapping data onto contigs database at end
+anvi-script-reformat-fasta contigs.fa -o contigs-fixed.fa -l 1000 
+mv contigs-fixed.fa contigs.fa
+anvi-gen-contigs-database -f contigs.fa -o contigs.db -n "Sediment MG Database"
+anvi-run-hmms -c contigs.db --num-threads 48
+#anvi-display-contigs-stats contigs.db  # only run if have ssh tunnel in place 
+#anvi-setup-ncbi-cogs #do only once
+#Annotate assembly with cog categories, may be useful later on
+anvi-run-ncbi-cogs -c contigs.db --num-threads 48
+#Initialize BAM files
+bams=$(echo 3847_{A..I}_sorted.bam)
+#for sample in $bams; do anvi-init-bam bam/$sample -o $sample; done
+#Profile BAM files
+bams=$(echo 3847_{A..I})
+for i in $bams;do
+	anvi-profile -i data/${i}_sorted.bam -c contigs.db --output-dir ${i}_profile --sample-name profile_"$i" -T 4;
+done
+
+conda deactivate
+```
