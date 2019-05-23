@@ -61,5 +61,5 @@ After running, parse output to only include values that have E-value < 1e-18 and
 general call: 
 
 ```bash
-hmmscan --domtblout cazy.out.dm db/dbCAN-fam-HMMs.txt --cpu 24 orfs.faa > cazy.out 
+hmmscan --domtblout cazy.out.dm --cpu 24 db/dbCAN-fam-HMMs.txt orfs.faa > cazy.out 
 ```
