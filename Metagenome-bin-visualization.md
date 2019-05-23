@@ -83,9 +83,48 @@ I used for loops to plot all libraries for each set of bins to make life a bit e
 1. I identified 25 bins that showed higher abundance inside then at the edge of the meadow
 2. These are really hard to plot all at once, need a different method to make it work. 
 
+**new idea!**
+
+One idea: plot contig coverage for each bin of interest across libraries using a violin plot with ggplot2
+
+Still take advantage of the info learned above with gbtools and the bin parser script developed by Brandon. 
+
+workflow:
+
+1. get columns of interest from covstats files
+```bash
+libs=$(echo 3847_{A..I}_COVSTATS)
+for i in $libs; do cut -f 1,2,3 $i > "$i"_forR;done
+```
+2. import covstats files into R and associated with bins
+```r
+# Import COV Stats Files 
+files<-list.files(pattern='forR',recursive=T, full.names=T)
+LIBS<-c('3847_A','3847_B','3847_C','3847_D','3847_E','3847_F','3847_G','3847_H','3847_I')
+
+#Read in covstats and paste into dataframe
+covstats<-data.frame()
+for (i in 1:length(files)){
+lib_import<-read.table(files[i],header=T)
+lib_import<-lib_import[which(lib_import$Length > 1000),]
+lib_import$library<-LIBS[i]
+covstats<-rbind(covstats, data.frame(lib_import))
+}
+# read bin files of meadow bins 
+bins<-read.table('data/meadow.bins.tsv', header=F)
+colnames(bins)<-c('name','contigID')
+
+#match to names
+covstats$name<-bins[match(covstats$ID,bins$contigID),'name'] 
+covstats2<-covstats[complete.cases(covstats),]
+
+#Save for plotting
+write.csv(covstats2,'results/annotated_covstats.csv')
+```
+
+
 Options: 
 
 1. Try Vizbin [here](http://claczny.github.io/VizBin/)
 2. Try anvio (see below for implementation)
-
 
