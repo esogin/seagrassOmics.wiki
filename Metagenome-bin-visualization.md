@@ -108,6 +108,7 @@ Next steps:
 1. Develop lists of In, Edge, Out bins across libraries --> Which bins associate more strongly with which habitat, what is background noise?
 2. Investigate meadow bins in greater detail
 3. Check to see if meadow bins align with predicting from 16S Reads -> in general we can find ASVs that have similar taxonomic strings to bins. They are now noted. ✅ 
+4. Re-create plot with all bins x habitat (may need to split up table to be effective)
 
 
 
