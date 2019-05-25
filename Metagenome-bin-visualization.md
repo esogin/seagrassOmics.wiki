@@ -47,7 +47,7 @@ par(mfrow=c(3,3))
 }
 
 #Do differential coverage plots for all bins
-
+#Edge vs. In
 for (l in 1:length(bl)){
 pdf(file=paste("diff_cov_plot_",lists[l],sep='',".pdf"),width=15, height=15)
 par(mfrow=c(3,3))
@@ -74,6 +74,36 @@ multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,9),cutoff=10000,
 abline(0,1)
 dev.off()
 }
+
+
+#Do differential coverage plots for all bins
+#Out vs. In
+for (l in 1:length(bl)){
+pdf(file=paste("diff_cov_plot_",lists[l],sep='',".pdf"),width=15, height=15)
+par(mfrow=c(3,3))
+#Out slice 1
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(1,7),cutoff=10000,legend=F, ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(1,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(1,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+#Out slice 5
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(2,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(2,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(2,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+#Out Slice 6
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(3,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(3,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(3,9),cutoff=10000,legend=T,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
+abline(0,1)
+dev.off()
+}
 ```
 
 I used for loops to plot all libraries for each set of bins to make life a bit easier. 
@@ -82,6 +112,7 @@ I used for loops to plot all libraries for each set of bins to make life a bit e
 
 1. I identified 25 bins that showed higher abundance inside then at the edge of the meadow
 2. These are really hard to plot all at once, need a different method to make it work. 
+3. Look at Out vs. In bins as well (code modified above)
 
 **New idea!**
 
@@ -121,9 +152,14 @@ covstats2<-covstats[complete.cases(covstats),]
 write.csv(covstats2,'results/annotated_covstats.csv')
 ```
 
+Next steps: 
+
+1. Develop lists of In, Edge, Out bins across libraries 
+2. Investigate meadow bins in greater detail
+3. Check to see if meadow bins align with predicting from 16S Reads. 
 
 
-Other Options: 
+Other Options for visualization: 
 
 1. Try Vizbin [here](http://claczny.github.io/VizBin/) (but not really what I want... just saying)
 2. Try anvio (see below for implementation)
@@ -151,7 +187,7 @@ bams=$(echo 3847_{A..I}_sorted.bam)
 #Profile BAM files
 bams=$(echo 3847_{A..I})
 for i in $bams;do
-	anvi-profile -i data/${i}_sorted.bam -c contigs.db --output-dir ${i}_profile --sample-name profile_"$i" -T 4;
+	anvi-profile -i data/${i}_sorted.bam -c contigs.db --output-dir ${i}_profile --sample-name profile_"$i" -T 1;
 done
 
 conda deactivate
