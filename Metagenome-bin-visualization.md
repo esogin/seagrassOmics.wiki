@@ -46,64 +46,7 @@ par(mfrow=c(3,3))
 	dev.off()
 }
 
-#Do differential coverage plots for all bins
-#Edge vs. In
-for (l in 1:length(bl)){
-pdf(file=paste("diff_cov_plot_",lists[l],sep='',".pdf"),width=15, height=15)
-par(mfrow=c(3,3))
-#Edge slice 4
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(4,7),cutoff=10000,legend=F, ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(4,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(4,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-#Edge slice 5
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(5,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(5,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(5,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-#Edge Slice 6
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(6,9),cutoff=10000,legend=T,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-dev.off()
-}
 
-
-#Do differential coverage plots for all bins
-#Out vs. In
-for (l in 1:length(bl)){
-pdf(file=paste("diff_cov_plot_",lists[l],sep='',".pdf"),width=15, height=15)
-par(mfrow=c(3,3))
-#Out slice 1
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(1,7),cutoff=10000,legend=F, ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(1,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(1,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-#Out slice 5
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(2,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(2,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(2,9),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-#Out Slice 6
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(3,7),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(3,8),cutoff=10000,legend=F,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-multiBinPlot(d, bins=bl[[l]], binNames=names(bl[[l]]),slice=c(3,9),cutoff=10000,legend=T,ylim=c(0.0001, 1E03),xlim=c(0.0001, 1E03))
-abline(0,1)
-dev.off()
-}
 ```
 
 I used for loops to plot all libraries for each set of bins to make life a bit easier. 
