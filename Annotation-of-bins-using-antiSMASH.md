@@ -43,6 +43,6 @@ Next steps:
 
 1. So a similar analysis for MAGs outside or at edge of meadow sediment, is secondary metabolite synthesis a common feature of marine sediment bacteria? 
 
-2. Check 16S PacBio reads for the Cellvibrionaceae 16S sequence
+2. Check 16S PacBio reads for the Cellvibrionaceae 16S sequence ✅ - Cellvibrionaceae is in ASV list but not an factor leading to the discrimination between habitats (which follows from visualization results). 
 
  
