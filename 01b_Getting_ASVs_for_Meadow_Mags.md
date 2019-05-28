@@ -40,3 +40,8 @@ Taxonomic string of bins is likely less complete then of the 16S string (16S is 
 `grep '>' meadow_asvs.fa | wc -l` and 'wc -l target_asvs'
 
 Good news! Both numbers match we can move to step 3!
+
+### 3. Map cleaned sequences of metagenomes to the ASV Fasta file 
+This uses BBMap with a mini of 0.99. Hopefully we get hits!
+
+`bbmap.sh in=$in1 in2=$in2 ref=$ref minid=0.99 covstats="$lib"_COVSTATS scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr`
