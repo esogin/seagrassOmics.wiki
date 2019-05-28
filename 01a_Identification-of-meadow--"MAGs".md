@@ -25,5 +25,5 @@ Next Steps for Bins:
 4. Take ASV's associated with meadow bins, map Illumina libraries against meadow bins to determine which tags are more likely the ASV of interest (99% accuracy!!!)
 5. Get HGV to build me a 16S tree from the ASV tags of interest (identified above)
 6. Get COG profiles of in-edge-out bins and do some sort of comparison of habitats for each category
-7. Generate separate plots (in - edge - out) for all bins, and denote bins that only occur in one sample, duplicated samples etc. 
+7. Generate separate plots (in - edge - out) for all bins, and denote bins that only occur in one sample, duplicated samples etc. ✅ 
 
