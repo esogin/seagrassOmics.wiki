@@ -1,6 +1,7 @@
 ## Identification of meadow mags
-## EM Sogin 
-## Created: May 27, 2019
+### EM Sogin 
+### Created: May 27, 2019
+### Updated: May 28, 2019
 
 Following the creation of a visualization pipeline to help identify sediment metagenomic bins that occurred inside, at the edge and outside seagrass meadows, I filtered the bins in two different ways to help identify bacteria/archaea taxa that occur inside the meadow and are less abundant (and most of the time absent) outside the meadow. 
 
