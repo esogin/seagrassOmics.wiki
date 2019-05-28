@@ -30,5 +30,13 @@ Taxonomic string of bins is likely less complete then of the 16S string (16S is 
 
 * If searching at the family level - and no genus is listed for bin, select all genuses at that family level 
 
+### 2. Get Fasta of ASVs of interest ✅ 
 
+1. First I copied unique ASV.fa file to Cologne & list of target ASVs identified in 1.
+2. Then I fixed the headers of the ASVs file so I can subset with my list `sed 's/;.*//g' ASVs.fa > ASVs_fixed.fa`
+3. Subset the Fasta file with the asvs of interest 
+`seqtk subseq ASVs_fixed.fa target_asvs > meadow_asvs.fa`
+4. Check that we got the right number of sequences 
+`grep '>' meadow_asvs.fa | wc -l` and 'wc -l target_asvs'
 
+Good news! Both numbers match we can move to step 3!
