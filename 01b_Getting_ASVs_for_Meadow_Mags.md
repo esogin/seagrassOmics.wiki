@@ -20,7 +20,7 @@ To do:
 
 ## Data processing notes: 
 
-### 1. Match all taxonomy strings of meadow bins to ASV tags :check:
+### 1. Match all taxonomy strings of meadow bins to ASV tags ✅ 
 
 Taxonomic string of bins is likely less complete then of the 16S string (16S is full length from PacBio, more accurate prediction)- because of this here are some searching rules: 
 
