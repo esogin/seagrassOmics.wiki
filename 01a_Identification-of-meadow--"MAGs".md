@@ -17,10 +17,13 @@ General pipeline:
 
 In total, I was able to identify 20 bins that occurred inside the meadow in comparison to the edge/ outside the meadow. 
 
-Next Steps for Meadow Bins: 
+Next Steps for Bins: 
 
 1. determine which ASV's they are most closely related to in the 16S dataset by comparing the GTBTK taxonomy results ✅ 
 2. Run bins through antiSMASH ✅ 
 3. Run bins through prokka 
-4. Get HGV to build me a 16S tree
+4. Take ASV's associated with meadow bins, map Illumina libraries against meadow bins to determine which tags are more likely the ASV of interest (99% accuracy!!!)
+5. Get HGV to build me a 16S tree from the ASV tags of interest (identified above)
+6. Get COG profiles of in-edge-out bins and do some sort of comparison of habitats for each category
+7. Generate separate plots (in - edge - out) for all bins, and denote bins that only occur in one sample, duplicated samples etc. 
 
