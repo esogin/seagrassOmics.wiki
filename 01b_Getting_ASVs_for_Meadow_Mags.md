@@ -16,3 +16,19 @@ To do:
 2. Get fasta sequences of ASVs of interest
 3. Map library reads to new Fasta file
 4. Plot results  
+
+
+## Data processing notes: 
+
+### 1. Match all taxonomy strings of meadow bins to ASV tags :check:
+
+Taxonomic string of bins is likely less complete then of the 16S string (16S is full length from PacBio, more accurate prediction)- because of this here are some searching rules: 
+
+* Look for taxonomic string at lowest level of bin (e.g., if genius is classified, look there first). 
+     -> if hit, copy ASV and list bin
+    -> If no hit, look for next taxonomic rank, e.g., family, and assign bin/asv ID only if there is no genus reported. The logic: the bin got a genus level rank, but I can't find it in the ASV, perhaps the ASV is incorrectly classified. 
+
+* If searching at the family level - and no genus is listed for bin, select all genuses at that family level 
+
+
+
