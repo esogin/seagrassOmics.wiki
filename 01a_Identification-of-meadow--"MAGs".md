@@ -27,4 +27,4 @@ Next Steps for Bins:
 5. Get HGV to build me a 16S tree from the ASV tags of interest (identified above)
 6. Get COG profiles of in-edge-out bins and do some sort of comparison of habitats for each category
 7. Generate separate plots (in - edge - out) for all bins, and denote bins that only occur in one sample, duplicated samples etc. ✅ 
-8. Rename bins for each habitat by lowest classification
+8. Rename bins for each habitat by highest classification ✅ 
