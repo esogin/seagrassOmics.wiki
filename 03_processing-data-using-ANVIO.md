@@ -24,7 +24,7 @@ This is where I am stuck. The profiling of the BAM files seems to not be working
 
 general steps: 
 * copy my test library A to data directory, I am assuming the bam file was created against the original contig database that was prepared in 1. ✅ 
-* re-sort and index library using the anvi script -- make sure to save as a new name! 
+* re-sort and index library using the anvi script -- make sure to save as a new name! ✅ 
 * profile data using anvio with a min contig length of 100,000 bp. This will save a lot of time and is only for testing purposes. 
 
 ```bash
