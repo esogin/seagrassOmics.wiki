@@ -1,1 +1,43 @@
 # Processing data with anvio
+## Created: May 29, 2019
+## Updated: May 29 2019
+
+This wiki follows along with the tutorial instructions provided by Meren http://merenlab.org/2016/06/22/anvio-tutorial-v2/
+
+### 1. Prepare database of contigs (e.g., coassembly file) 
+```bash
+conda activate anvio5
+#Reformat fasta file of contigs and remove contigs with length less then 1000
+#Keep bin names the same so that we can import other mapping data onto contigs database at end
+anvi-script-reformat-fasta contigs.fa -o contigs-fixed.fa -l 1000 
+mv contigs-fixed.fa contigs.fa
+anvi-gen-contigs-database -f contigs.fa -o contigs.db -n "Sediment MG Database"
+anvi-run-hmms -c contigs.db --num-threads 48
+anvi-display-contigs-stats contigs.db  # only run if have ssh tunnel in place 
+anvi-setup-ncbi-cogs #do only once
+#Annotate assembly with cog categories, may be useful later on
+anvi-run-ncbi-cogs -c contigs.db --num-threads 48
+conda deactivate
+```
+### 2. Profile samples against contigs database 
+This is where I am stuck. The profiling of the BAM files seems to not be working. Part of this is likely because I missed up the initialization step, I didn't need to run it because I had already sorted and indexed my bam files. Alternatively, this could have been an issue associated with the memory allocation on the machine. I would like to run a test to try to determine if I can solve this issue. 
+
+general steps: 
+* copy my test library A to data directory, I am assuming the bam file was created against the original contig database that was prepared in 1. ✅ 
+* re-sort and index library using the anvi script -- make sure to save as a new name! 
+* profile data using anvio with a min contig length of 100,000 bp. This will save a lot of time and is only for testing purposes. 
+
+```bash
+conda activate anvio5
+
+cd /to/anvio/directory/
+cp bam/3847_A.bam ./data/
+
+# sort and index bam file (this time using anvio software to do)
+anvi-init-bam data/3847_A.bam -o data/3847_A_sorted.bam
+
+# run profiling on database only using really long contigs (this is a test to see if it is working)
+anvi-profile -i data/3847_A_sorted.bam -c contigs.db --output-dir 3847_A_profile --sample-name profile_3847_A -T 1 --min-contig-length 100000;
+```
+
+ 
