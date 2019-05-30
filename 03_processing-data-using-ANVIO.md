@@ -25,7 +25,7 @@ This is where I am stuck. The profiling of the BAM files seems to not be working
 general steps: 
 * copy my test library A to data directory, I am assuming the bam file was created against the original contig database that was prepared in 1. ✅ 
 * re-sort and index library using the anvi script -- make sure to save as a new name! ✅ 
-* profile data using anvio with a min contig length of 100,000 bp. This will save a lot of time and is only for testing purposes. 
+* profile data using anvio with a min contig length of 100,000 bp. This will save a lot of time and is only for testing purposes. ✅ 
 
 ```bash
 conda activate anvio5
@@ -39,5 +39,9 @@ anvi-init-bam data/3847_A.bam -o data/3847_A_sorted.bam
 # run profiling on database only using really long contigs (this is a test to see if it is working)
 anvi-profile -i data/3847_A_sorted.bam -c contigs.db --output-dir 3847_A_profile --sample-name profile_3847_A -T 1 --min-contig-length 100000;
 ```
+This worked and I got the happy face signal. 
 
+Next: 
+* Scale profiling up for min contig length of 5000 bp
+* Repeat steps with all samples
  
