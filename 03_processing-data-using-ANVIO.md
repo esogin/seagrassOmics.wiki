@@ -1,6 +1,6 @@
 # Processing data with anvio
 ## Created: May 29, 2019
-## Updated: May 29 2019
+## Updated: May 31 2019
 
 This wiki follows along with the tutorial instructions provided by Meren http://merenlab.org/2016/06/22/anvio-tutorial-v2/
 
@@ -48,8 +48,8 @@ Next:
 
 ## Scaling Up
 
-### 1. Initialize all BAM files 
-
+### 1. Initialize all BAM files  ✅ 
+ 
 ```bash
 conda activate anvio5
 libs=$(echo 3847_{A..I})
