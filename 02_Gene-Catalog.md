@@ -85,11 +85,28 @@ next:
 formant needs to be in: key_name GENECALL
 ```bash
 cut -f 3,1 cazy.out.parsed > names.txt
-awk '{ print $2 " " $1}' names.txt > names.fixed.txt
+awk '{ print $2 " " $1}' names.txt > temp
+sed 's/ /\t/g' temp > names.fixed.txt
+#concatenates names and annotation 
+awk '{print $0, $1 "_" $NF}' names.fixed.txt  > temp 
+# adds tab between fields
+sed 's/ /\t/g' temp > temp2 
+cut -f 1,3 temp > new_headers.txt
 ```
+
 3. rename fast headers with seqkit
 https://github.com/shenwei356/seqkit
 
+Check first it will work for sequences of interest ✅ 
 ```bash
-seqkit replace -p "(group)" -r "{kv}_$2" -k names.fixed2.txt  genes.fixed.fa  > genes_new_headers.fa
+cut -f 1 names.fixed.txt > name.list
+seqtk subseq genes.fixed.fa name.list > cazy_seqs.fa
+seqkit replace -p '(.+)$' -r '{kv}' -k new_headers.txt cazy_seqs.fa --keep-key > cazy_seqs.out.fa
 ```
+
+Reapply to entire gene catalog
+```bash
+seqkit replace -p "(group)" -r "{kv}_$2" -k new_headers.txt  genes.fixed.fa  > genes_cazy_annotation.fa
+```
+
+*re-map libraries to gene file with cazy annotations*
