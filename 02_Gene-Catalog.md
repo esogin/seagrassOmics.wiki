@@ -1,7 +1,7 @@
 ## Gene Catalog Approach 
 ## EM Sogin 
 ## Created: May 19, 2019
-## Updated: May 23, 2019
+## Updated: June 6, 2019
 
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
@@ -59,7 +59,20 @@ After running, parse output to only include values that have E-value < 1e-18 and
 > ** We have also performed evaluation for the five CAZyme classes separately, which suggests that the best threshold varies for different CAZyme classes (please see http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4132414/ for details). Basically to annotate GH proteins, one should use a very relax coverage cutoff or the sensitivity will be low (Supplementary Tables S4 and S9); (ii) to annotate CE families a very stringent E-value cutoff and coverage cutoff should be used; otherwise the precision will be very low due to a very high false positive rate (Supplementary Tables S5 and S10)
 
 general call: 
-
+finished: ✅ 
 ```bash
 hmmscan --domtblout cazy.out.dm --cpu 24 db/dbCAN-fam-HMMs.txt orfs.faa > cazy.out 
 ```
+
+After running the hmmscan, use the parser to get the data of interest ✅ 
+```bash
+./hmmscan_parsher.sh cazy.out.dm  
+```
+next: 
+   * rename headers (of gene file!!) with cazy annotations 
+   * remap libraries to gene file with cazy annotations
+   * run featurecounts
+
+
+
+
