@@ -109,4 +109,18 @@ Re-apply to entire gene catalog
 seqkit replace -p "(group)" -r "{kv}_$2" -k new_headers.txt  genes.fixed.fa --keep-key  > genes_cazy_annotation.fa
 ```
 
-**Re-map libraries to gene file with cazy annotations**
+**Re-map cleaned libraries to gene file with cazy annotations**
+
+```bash
+cd /scratch/sogin/tmp.$JOB_ID/maps/
+libs=$(echo 3847_{A..I})
+for lib in $libs; do
+    cp ${lib}_highfreq_kmers_1.00.0_0.cor.fastq.gz;
+    cp ${lib}_highfreq_kmers_2.00.0_0.cor.fastq.gz;
+    bbmap.sh in=${lib}_highfreq_kmers_1.00.0_0.cor.fastq.gz in2=${lib}_highfreq_kmers_2.00.0_0.cor.fastq.gz ref=genes_cazy_annotation.fa covstats="$lib"_covstats out="$lib".bam scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr;
+done
+rm *fastq.gz
+```
+
+
+
