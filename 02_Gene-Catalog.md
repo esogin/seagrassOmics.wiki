@@ -25,7 +25,7 @@ mmseqs easy-linclust clusters/rep_set.fa clusters tmp
 ```
 From the clustered sequences, we called genes using prodigal. 
 ```
-prodigal -i clusters/clusters_rep_seq.fasta -o genes/coords.gbk  -a genes/orfs.faa  -p meta -d genes/genes.fa
+prodigal -i clusters/clusters_rep_seq.fasta -o genes/coords.gbk  -a genes/orfs.faa  -p meta -d genes/genes.fa -f coords2.gff
 ```
 
 ## 2. Annotation 
