@@ -66,7 +66,7 @@ hmmscan --domtblout cazy.out.dm --cpu 24 db/dbCAN-fam-HMMs.txt orfs.faa > cazy.o
 
 After running the hmmscan, use the parser to get the data of interest ✅ 
 ```bash
-./hmmscan_parsher.sh cazy.out.dm  
+./hmmscan_parsher.sh cazy.out.dm > parsed
 ```
 next: 
    * rename headers (of gene file!!) with cazy annotations 
