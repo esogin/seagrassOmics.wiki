@@ -73,6 +73,17 @@ next:
    * remap libraries to gene file with cazy annotations
    * run featurecounts
 
+*Renaming fasta headers in gene file*
 
+1. fix fasta headers for matching
 
+```bash
+ sed 's/#.*//g' genes.fa > genes.fixed.fa
+```
 
+2. 
+
+```bash
+cut -f 3,1 cazy.out.parsed > names.txt
+awk '{ print $2 " " $1}' names.txt > names.fixed.txt
+```
