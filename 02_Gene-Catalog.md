@@ -1,5 +1,5 @@
 ## Gene Catalog Approach 
-## EM Sogin 
+## Maggie Sogin 
 ## Created: May 19, 2019
 ## Updated: June 6, 2019
 
@@ -73,16 +73,16 @@ next:
    * remap libraries to gene file with cazy annotations
    * run featurecounts
 
-*Renaming fasta headers in gene file*
+**Renaming fasta headers in gene file**
 
-1. fix fasta headers for matching
+1. fix fasta headers for matching ✅ 
 
 ```bash
  sed 's/#.*//g' genes.fa > genes.fixed.fa
 ```
 
-2. Get key out from cazy out put 
-formant needs to be in: key_name GENECALL
+2. Get key out from cazy out put ✅ 
+formant needs to be in: key_name keyname_GENECALL
 ```bash
 cut -f 3,1 cazy.out.parsed > names.txt
 awk '{ print $2 " " $1}' names.txt > temp
@@ -94,7 +94,7 @@ sed 's/ /\t/g' temp > temp2
 cut -f 1,3 temp > new_headers.txt
 ```
 
-3. rename fast headers with seqkit
+3. rename fast headers with seqkit ✅ 
 https://github.com/shenwei356/seqkit
 
 Check first it will work for sequences of interest ✅ 
@@ -104,9 +104,9 @@ seqtk subseq genes.fixed.fa name.list > cazy_seqs.fa
 seqkit replace -p '(.+)$' -r '{kv}' -k new_headers.txt cazy_seqs.fa --keep-key > cazy_seqs.out.fa
 ```
 
-Reapply to entire gene catalog
+Re-apply to entire gene catalog ✅ 
 ```bash
 seqkit replace -p "(group)" -r "{kv}_$2" -k new_headers.txt  genes.fixed.fa  > genes_cazy_annotation.fa
 ```
 
-*re-map libraries to gene file with cazy annotations*
+**Re-map libraries to gene file with cazy annotations**
