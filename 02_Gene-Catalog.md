@@ -81,9 +81,15 @@ next:
  sed 's/#.*//g' genes.fa > genes.fixed.fa
 ```
 
-2. 
-
+2. Get key out from cazy out put 
+formant needs to be in: key_name GENECALL
 ```bash
 cut -f 3,1 cazy.out.parsed > names.txt
 awk '{ print $2 " " $1}' names.txt > names.fixed.txt
+```
+3. rename fast headers with seqkit
+https://github.com/shenwei356/seqkit
+
+```bash
+seqkit replace -p "(group)" -r "{kv}_$2" -k names.fixed2.txt  genes.fixed.fa  > genes_new_headers.fa
 ```
