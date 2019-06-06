@@ -6,7 +6,7 @@
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
 **This page is divided into several parts:**
-1. Dereplicate sequences, cluster sequences, call genes
+1. Dereplicate sequences ✅ , cluster sequences ✅, call genes
 2. Annotation 
 3. Remapping 
 4. Getting accurate featureCounts
