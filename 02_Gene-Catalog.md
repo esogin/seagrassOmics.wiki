@@ -41,8 +41,9 @@ I checked one sequence to make sure it was the same (with the same file headers)
 cmp --silent $old $new || echo "files are different"
 ```
 
-## 2. Annotation ✅ 
+Result: files are different. Re-do annotation and mapping steps starting with 2.1.
 
+## 2. Annotation 
 This I am struggling with the most. 
 I am currently running Prokka, but I worry this will take a long time. 
 
@@ -54,13 +55,13 @@ Instead, I would like to implement the CAZy database comparison. However, run db
 Next steps in getting annotations: 
 (My Plan)
 
-2.1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch. ✅ 
+2.1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch.
 2.2. Also compare gene library to other database (e.g., transporter database)
 
 After I have the annotations: 
 2.3. Assign gene calls to fasta headers in gene library (help???)
 
-### 2.1 re-implement annotations with cazymes ✅ 
+### 2.1 re-implement annotations with cazymes
 
 Download and format cazyme database from stratch. Use the "old" database ([dbcan2 download](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/))form the web page and follow instructions here - [dbCAN2 readme](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/readme.txt) 
 
@@ -82,19 +83,19 @@ After running the hmmscan, use the parser to get the data of interest
 ./hmmscan_parsher.sh cazy.out.dm > parsed
 ```
 next: 
-   * rename headers (of gene file!!) with cazy annotations ✅ 
+   * rename headers (of gene file!!) with cazy annotations 
    * remap libraries to gene file with cazy annotations
    * run featurecounts
 
 **Renaming fasta headers in gene file**
 
-1. fix fasta headers for matching ✅ 
+1. fix fasta headers for matching 
 
 ```bash
  sed 's/#.*//g' genes.fa > genes.fixed.fa
 ```
 
-2. Get key out from cazy out put ✅ 
+2. Get key out from cazy out put 
 formant needs to be in: key_name keyname_GENECALL
 ```bash
 cut -f 3,1 cazy.out.parsed > names.txt
@@ -107,7 +108,7 @@ sed 's/ /\t/g' temp > temp2
 cut -f 1,3 temp > new_headers.txt
 ```
 
-3. rename fast headers with seqkit ✅ 
+3. rename fast headers with seqkit 
 https://github.com/shenwei356/seqkit
 
 Check first it will work for sequences of interest 
@@ -117,7 +118,7 @@ seqtk subseq genes.fixed.fa name.list > cazy_seqs.fa
 seqkit replace -p '(.+)$' -r '{kv}' -k new_headers.txt cazy_seqs.fa --keep-key > cazy_seqs.out.fa
 ```
 
-Re-apply to entire gene catalog ✅ 
+Re-apply to entire gene catalog 
 ```bash
 seqkit replace -p "(group)" -r "{kv}_$2" -k new_headers.txt  genes.fixed.fa --keep-key  > genes_cazy_annotation.fa
 ```
@@ -134,4 +135,3 @@ for lib in $libs; do
 done
 rm *fastq.gz
 ```
-
