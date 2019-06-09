@@ -1,17 +1,17 @@
 ## Gene Catalog Approach 
 ## Maggie Sogin 
 ## Created: May 19, 2019
-## Updated: June 6, 2019
+## Updated: June 9, 2019
 
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
 **This page is divided into several parts:**
-1. Dereplicate sequences ✅ , cluster sequences ✅, call genes
-2. Annotation 
+1. Dereplicate sequences ✅ , cluster sequences ✅, call genes ✅ 
+2. Annotation ✅ 
 3. Remapping 
 4. Getting accurate featureCounts
 
-## 1. Dereplicate sequences, cluster sequences, call genes
+## 1. Dereplicate sequences, cluster sequences, call genes ✅ 
 
 Before running these scripts, the assembles of all the individual libraries and the coassembly were combed into a single Fasta file. It was important to rename all the Fasta headers to avoid duplicates in the file names. Because there could be several of the same assembly, we first dereplicated the sequences using search. 
 
@@ -25,10 +25,23 @@ mmseqs easy-linclust clusters/rep_set.fa clusters tmp
 ```
 From the clustered sequences, we called genes using prodigal. 
 ```
-prodigal -i clusters/clusters_rep_seq.fasta -o genes/coords.gbk  -a genes/orfs.faa  -p meta -d genes/genes.fa -f coords2.gff
+prodigal -i clusters/clusters_rep_seq.fasta -o genes/coords.gbk  -a genes/orfs.faa  -p meta -d genes/genes.fa 
 ```
 
-## 2. Annotation 
+*UPDATE*
+Because I want to feed data into feature counts, needed to get a off file, I have already done that annotation and mapping with Cazymes from the previous prodigal call. I re-ran prodigial as below. 
+
+```bash
+prodigal -i clusters/clusters_rep_seq.fasta -o genes/coords.gff  -a genes/orfs.faa  -p meta -d genes/genes.fa -f gff
+```
+
+I checked one sequence to make sure it was the same (with the same file headers) - now will compare files using: 
+
+```bash
+cmp --silent $old $new || echo "files are different"
+```
+
+## 2. Annotation ✅ 
 
 This I am struggling with the most. 
 I am currently running Prokka, but I worry this will take a long time. 
@@ -41,13 +54,13 @@ Instead, I would like to implement the CAZy database comparison. However, run db
 Next steps in getting annotations: 
 (My Plan)
 
-2.1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch. 
+2.1. Try to re-implement the hmmscan option with the cazymes database. Start from scratch. ✅ 
 2.2. Also compare gene library to other database (e.g., transporter database)
 
 After I have the annotations: 
 2.3. Assign gene calls to fasta headers in gene library (help???)
 
-### 2.1 re-implement annotations with cazymes
+### 2.1 re-implement annotations with cazymes ✅ 
 
 Download and format cazyme database from stratch. Use the "old" database ([dbcan2 download](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/))form the web page and follow instructions here - [dbCAN2 readme](http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/readme.txt) 
 
@@ -69,19 +82,19 @@ After running the hmmscan, use the parser to get the data of interest
 ./hmmscan_parsher.sh cazy.out.dm > parsed
 ```
 next: 
-   * rename headers (of gene file!!) with cazy annotations 
+   * rename headers (of gene file!!) with cazy annotations ✅ 
    * remap libraries to gene file with cazy annotations
    * run featurecounts
 
 **Renaming fasta headers in gene file**
 
-1. fix fasta headers for matching
+1. fix fasta headers for matching ✅ 
 
 ```bash
  sed 's/#.*//g' genes.fa > genes.fixed.fa
 ```
 
-2. Get key out from cazy out put 
+2. Get key out from cazy out put ✅ 
 formant needs to be in: key_name keyname_GENECALL
 ```bash
 cut -f 3,1 cazy.out.parsed > names.txt
@@ -94,7 +107,7 @@ sed 's/ /\t/g' temp > temp2
 cut -f 1,3 temp > new_headers.txt
 ```
 
-3. rename fast headers with seqkit 
+3. rename fast headers with seqkit ✅ 
 https://github.com/shenwei356/seqkit
 
 Check first it will work for sequences of interest 
@@ -104,7 +117,7 @@ seqtk subseq genes.fixed.fa name.list > cazy_seqs.fa
 seqkit replace -p '(.+)$' -r '{kv}' -k new_headers.txt cazy_seqs.fa --keep-key > cazy_seqs.out.fa
 ```
 
-Re-apply to entire gene catalog 
+Re-apply to entire gene catalog ✅ 
 ```bash
 seqkit replace -p "(group)" -r "{kv}_$2" -k new_headers.txt  genes.fixed.fa --keep-key  > genes_cazy_annotation.fa
 ```
@@ -121,6 +134,4 @@ for lib in $libs; do
 done
 rm *fastq.gz
 ```
-
-
 
