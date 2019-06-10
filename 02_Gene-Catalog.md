@@ -72,6 +72,8 @@ After running, parse output to only include values that have E-value < 1e-18 and
 
 > ** We have also performed evaluation for the five CAZyme classes separately, which suggests that the best threshold varies for different CAZyme classes (please see http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4132414/ for details). Basically to annotate GH proteins, one should use a very relax coverage cutoff or the sensitivity will be low (Supplementary Tables S4 and S9); (ii) to annotate CE families a very stringent E-value cutoff and coverage cutoff should be used; otherwise the precision will be very low due to a very high false positive rate (Supplementary Tables S5 and S10)
 
+Follow these instructions: http://bcb.unl.edu/dbCAN2/download/Databases/dbCAN-old@UGA/readme.txt
+
 general call: 
 finished: 
 ```bash
