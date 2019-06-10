@@ -1,7 +1,7 @@
 ## Gene Catalog Approach 
 ## Maggie Sogin 
 ## Created: May 19, 2019
-## Updated: June 9, 2019
+## Updated: June 10, 2019
 
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
@@ -75,7 +75,7 @@ After running, parse output to only include values that have E-value < 1e-18 and
 general call: 
 finished: 
 ```bash
-hmmscan --domtblout cazy.out.dm --cpu 24 db/dbCAN-fam-HMMs.txt orfs.faa > cazy.out 
+hmmscan -cpu 48 --domtblout catalog.out.dm - db/dbCAN-HMMdb-V7.txt orfs.faa > catalog.out 
 ```
 
 After running the hmmscan, use the parser to get the data of interest 
