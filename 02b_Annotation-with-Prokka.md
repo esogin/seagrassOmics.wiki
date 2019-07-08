@@ -32,7 +32,7 @@ That also didn't make a difference in terms of the output generated.
 here is the log info:
 > Could not run command: cat result\/sprot\.faa | parallel --gnu --plain -j 48 --block 24570138 --recstart '>' --pipe blastp -query - -db /opt/share/software/packages/prokka-1.11/bin/../db/kingdom/Bacteria/sprot -evalue 1e-06 -num_threads 1 -num_descriptions 1 -num_alignments 1 -seg no > result\/sprot\.blast 2> /dev/null
 
-Parallel in Cologne is from 2011. However, this dines't explain why I can make it work with smaller datasets (subsets, 100s instead of 1000s of sequences). 
+Parallel in Cologne is from 2011. However, this doesn't explain why I can make it work with smaller datasets (subsets, 100s instead of 1000s of sequences). 
 
 5. Try to break Prokka with a 1M read file
 ```prokka subset_1M.fasta --outdir troubleshooting_3 --metagenome --cpus 24 --mincontiglen 500```
