@@ -8,7 +8,8 @@ The goal of this approach is to created a gene catalog that can be used to map o
 **This page is divided into several parts:**
 1. Dereplicate sequences ✅ , cluster sequences ✅, call genes ✅ 
 2. Annotation ✅ 
-3. Remapping 4. Getting accurate featureCounts
+3. Remapping ✅ 
+4. Getting accurate featureCounts
 
 ## 1. Dereplicate sequences, cluster sequences, call genes ✅ 
 
@@ -48,6 +49,9 @@ I am currently running Prokka, but I worry this will take a long time.
 
 A meta genome prokka call
 ```prokka clusters_rep_seq.fasta --outdir result --metagenome --cpus 48 --mincontiglen 500```
+
+UPDATE: Prokka failed to annotate CDS, see Prokka page for trouble shooting Prokka hits
+
 
 Instead, I would like to implement the CAZy database comparison. However, run dbcan fails on my dataset (too big), the hmmscaner appears to have worked but I am a bit concerned about the error message in the log file (```Error: Unexpected error 6 in opening hmm file caZy/dbCAN-fam-HMMs.txt.```)
 
