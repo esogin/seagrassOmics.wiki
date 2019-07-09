@@ -1,6 +1,6 @@
 # Processing data with anvio
 ## Created: May 29, 2019
-## Updated: May 31 2019
+## Updated: July 9 2019
 
 This wiki follows along with the tutorial instructions provided by Meren http://merenlab.org/2016/06/22/anvio-tutorial-v2/
 
@@ -94,3 +94,24 @@ rm /scratch/sogin/tmp.$JOB_ID -R;
 echo "job finished: "
 date
 ```
+
+UPDATE: anvio still not working with profiling. Not sure I understand exactly the error but I am going to go with a fresh start below and run anvio on the MPI server after processing some samples in Cologne for simplicity. 
+
+### anvio Take-2
+**In Cologne**
+1. Reformat contigs database 
+```
+conda activate anvio5
+#Reformat fasta file of contigs and remove contigs with length less then 1000
+#Keep bin names the same so that we can import other mapping data onto contigs database at end
+anvi-script-reformat-fasta contigs.fa -o contigs-fixed.fa -l 1000 
+mv contigs-fixed.fa contigs.fa
+```
+2. Re-map library reads (using error corrected files) to get BAM files
+
+**In MPI**
+Copy contigs database and BAM files to MPI server with scp 
+
+3. Generate Contig database
+4. Profile BAM files across contig database
+
