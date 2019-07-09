@@ -97,7 +97,7 @@ date
 
 UPDATE: anvio still not working with profiling. Not sure I understand exactly the error but I am going to go with a fresh start below and run anvio on the MPI server after processing some samples in Cologne for simplicity. 
 
-### anvio Take-2
+## ANVIO Take-2
 **In Cologne**
 1. Reformat contigs database 
 ```
