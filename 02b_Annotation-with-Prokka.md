@@ -37,3 +37,7 @@ Parallel in Cologne is from 2011. However, this doesn't explain why I can make i
 5. Try to break Prokka with a 1M read file
 ```prokka subset_1M.fasta --outdir troubleshooting_3 --metagenome --cpus 24 --mincontiglen 500```
 
+tbl2asn command failed, apparently NCBI requires that you keep this up to-date every year (see https://github.com/tseemann/prokka/issues/139) - I did as suggested and places the new tbl2asn program in my tools folder. 
+
+6. See if Prokka now works with 1 M sequences
+```prokka subset_1M.fasta --outdir troubleshooting_4 --metagenome --cpus 24 --mincontiglen 500```
