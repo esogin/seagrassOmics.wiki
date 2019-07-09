@@ -109,9 +109,19 @@ mv contigs-fixed.fa contigs.fa
 ```
 2. Re-map library reads (using error corrected files) to get BAM files
 
+Template for mapping library reads to contigs file 
+```
+lib=3847_A;
+in1=/opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/assembly/spades/corrected/${lib}_highfreq_kmers_1.00.0_0.cor.fastq.gz
+in2=/opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/assembly/spades/corrected/${lib}_highfreq_kmers_2.00.0_0.cor.fastq.gz
+bbmap.sh in=$in1 in2=$in2 ref=contigs.fa covstats="$lib"_COVSTATS out=bam/"$lib".bam scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr
+```
+
 **In MPI**
 Copy contigs database and BAM files to MPI server with scp 
+```scp sogin@cucumber.mpipz.mpg.de:/opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/coassembly/binning_v2/anvio_v2/contigs.fa ./```
 
 3. Generate Contig database
-4. Profile BAM files across contig database
+```anvi-gen-contigs-database -f contigs.fa -o contigs.db -n "Sediment MG Database"```
 
+4. Profile BAM files across contig database
