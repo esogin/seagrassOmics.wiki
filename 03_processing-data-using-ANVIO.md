@@ -109,12 +109,15 @@ mv contigs-fixed.fa contigs.fa
 ```
 2. Re-map library reads (using error corrected files) to get BAM files
 
-Template for mapping library reads to contigs file 
+Do in a for loop
 ```
-lib=3847_A;
+libs=$(echo 3847_{A..I})
+for i in $libs; do
+lib=$i;
 in1=/opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/assembly/spades/corrected/${lib}_highfreq_kmers_1.00.0_0.cor.fastq.gz
 in2=/opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/assembly/spades/corrected/${lib}_highfreq_kmers_2.00.0_0.cor.fastq.gz
-bbmap.sh in=$in1 in2=$in2 ref=contigs.fa covstats="$lib"_COVSTATS out=bam/"$lib".bam scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr
+bbmap.sh in=$in1 in2=$in2 ref=contigs.fa covstats=bam/"$lib"_COVSTATS out=bam/"$lib".bam scafstats=bam/"$lib"_scafstats.txt statsfile=bam/"$lib"_stderr; 
+done
 ```
 
 **In MPI**
