@@ -41,3 +41,10 @@ tbl2asn command failed, apparently NCBI requires that you keep this up to-date e
 
 6. See if Prokka now works with 1 M sequences
 ```prokka subset_1M.fasta --outdir troubleshooting_4 --metagenome --cpus 24 --mincontiglen 500```
+
+Using the tbl2asn file solved the issue in attempt 5 (where I managed to break it). 
+
+For the complete dataset/gene library, I have 73,357,971 coding sequences. 
+
+7. Try Prokka with 10 M sequences next (this will likely take a while but the last scale down I can think of before I scale it to full dataset)
+```prokka subset_10M.fasta --outdir troubleshooting_5 --metagenome --cpus 24 --mincontiglen 500```
