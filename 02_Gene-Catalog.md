@@ -140,3 +140,30 @@ for lib in $libs; do
 done
 rm *fastq.gz
 ```
+**Update: July 10, 2019**
+Note: The above for-loop is taking a) a long time and b) I think the wrong files. We want to map all the raw reads to the dataset, not just the normalized ones.
+
+Here is my alternative approach: 
+
+Template script: 
+```
+mkdir /scratch/sogin/tmp.$JOB_ID/ -p; 
+rsync -a /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/gene_catalog2/cazymes/maps_nn/ /scratch/sogin/tmp.$JOB_ID/
+cd /scratch/sogin/tmp.$JOB_ID/
+#
+echo "map to catalog";
+#
+#cd /scratch/sogin/tmp.$JOB_ID/maps/
+libs=LIB
+cp /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/qc/"$lib"_q2_ktrimmed.fq.gz ./;
+bbmap.sh in=${lib}_q2_ktrimmed.fq.gz ref=genes_cazy_annotation.fa covstats="$lib"_covstats out="$lib".bam scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr;
+rm *fastq.gz
+rm genes_cazy_annotation.fa
+rm -r ref/
+#
+mkdir /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/gene_catalog/cazymes/maps_nn/"$lib"/
+rsync -a /scratch/sogin/tmp.$JOB_ID/ /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/gene_catalog/cazymes/maps_nn/"$lib"/;
+rm /scratch/sogin/tmp.$JOB_ID -R;
+echo "job finished: "
+date
+```
