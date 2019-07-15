@@ -173,6 +173,10 @@ Feature counts was easily downloaded into tools directory and should be useable 
 
 might need to annotate GTF file with annotation entires from cazyme hmmscan runs.
 
+
+
 ```
-featureCounts -T 12 -t CDS -g gene_id -a coords.gff -o counts.txt 3847_A.bam
+sed '/# .*/d' test.gff > test2.gff
+
+featureCounts -T 12 -t CDS -g gene_id -a test2.gff -o counts.txt 3847_A.bam
 ```
