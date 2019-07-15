@@ -1,7 +1,7 @@
 ## Gene Catalog Approach 
 ## Maggie Sogin 
 ## Created: May 19, 2019
-## Updated: July 8, 2019
+## Updated: July 15, 2019
 
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
@@ -167,3 +167,8 @@ rm /scratch/sogin/tmp.$JOB_ID -R;
 echo "job finished: "
 date
 ```
+
+## 4. featureCounts to get read counts per library
+Feature counts was easily downloaded into tools directory and should be useable (v 1.6.4). 
+
+### 4.1 need to convert the gff file to gtf file 
