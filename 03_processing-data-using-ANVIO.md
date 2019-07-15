@@ -1,6 +1,6 @@
 # Processing data with anvio
 ## Created: May 29, 2019
-## Updated: July 10 2019
+## Updated: July 15 2019
 
 This wiki follows along with the tutorial instructions provided by Meren http://merenlab.org/2016/06/22/anvio-tutorial-v2/
 
@@ -129,6 +129,7 @@ Copy contigs database and BAM files to MPI server with scp
 anvi-gen-contigs-database -f contigs.fa -o contigs.db -n "Sediment MG Database"
 #profile with hmm profiles 
 anvi-run-hmms -c contigs.db --num-threads 64
+anvi-setup-ncbi-cogs 
 ```
 
 4. Profile BAM files across contig database
