@@ -129,7 +129,7 @@ Copy contigs database and BAM files to MPI server with scp
 anvi-gen-contigs-database -f contigs.fa -o contigs.db -n "Sediment MG Database"
 #profile with hmm profiles 
 anvi-run-hmms -c contigs.db --num-threads 64
-anvi-setup-ncbi-cogs 
+anvi-setup-ncbi-cogs # only run once
 ```
 
 4. Profile BAM files across contig database
