@@ -7,23 +7,6 @@ Re-run dbcan on all bins so we have comparable results for all bins detected (ev
 ## 1. Call prodigal on all bins
 
 ```
-#!/bin/bash
-#
-#$ -cwd
-#$ -j y
-#$ -S /bin/bash
-#$ -pe smp 24
-#$ -V
-#$ -q main.q
-## Annotate bins run dbcan 
-echo "job started: " 
-echo "job ID: $JOB_ID"
-date
-hostname
-echo "shell: $SHELL"
-mkdir /scratch/sogin/tmp.$JOB_ID -p; 
-rsync -a /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/coassembly/binning_v2/dastool_finalized_bins/result/prodigial/ /scratch/sogin/tmp.$JOB_ID/
-
 bins=$(echo ls *fa)
 for i in $bins; 
 	do
