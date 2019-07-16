@@ -134,3 +134,9 @@ anvi-run-ncbi-cogs -c contigs.db --num-threads 48
 ```
 
 4. Profile BAM files across contig database
+
+
+```
+#prepare bam files for profiling
+anvi-init-bam 3847_H.bam -o 3847_H_sorted.bam
+```
