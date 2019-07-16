@@ -194,6 +194,13 @@ samtools index 3847_A_sorted.bam
 featureCounts -T 12 -t CDS -g ID -a test2.gff -o counts.txt 3847_A_sorted.bam
 ```
 
+still failed: 
+> featureCounts: input-files.c:2889: SAM_pairer_get_next_read_BIN: Assertion `l_name < 256' failed.
 
+Try to use entire catalog instead of just test run 
 
+```
+sed '/# .*/d' coords.gff > coords_for_featureCounts.gff
+featureCounts -T 12 -t CDS -g ID -a coords_for_featureCounts.gff -o counts.txt 3847_A_sorted.bam
+```
 
