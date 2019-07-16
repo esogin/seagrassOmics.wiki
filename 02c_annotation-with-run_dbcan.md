@@ -2,7 +2,7 @@
 ## Created: July 16 2019
 ## Updated: July 16 2019
 
-Re-run dbcan on all bins so we have comparable results for all bins detected (even low quality ones). Filter out the low quality results afterwards. 
+Re-run dbcan on all bins so we have comparable results for all bins detected (even low quality ones). Filter out the low quality bins afterwards. 
 
 ## 1. Call prodigal on all bins
 
