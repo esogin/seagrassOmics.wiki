@@ -139,4 +139,5 @@ anvi-run-ncbi-cogs -c contigs.db --num-threads 48
 ```
 #prepare bam files for profiling
 anvi-init-bam 3847_H.bam -o 3847_H_sorted.bam
+anvi-profile -i bam/3847_H_sorted.bam -c contigs.db --output-dir 3847_H_profile --sample-name profile_3847_H -T 1 --min-contig-length 5000
 ```
