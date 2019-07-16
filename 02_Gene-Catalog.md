@@ -174,9 +174,26 @@ Feature counts was easily downloaded into tools directory and should be useable 
 might need to annotate GTF file with annotation entires from cazyme hmmscan runs.
 
 
-
+Run with a test (reduced input dataset) 
 ```
+#Remove additional information not needed
 sed '/# .*/d' test.gff > test2.gff
-
-featureCounts -T 12 -t CDS -g gene_id -a test2.gff -o counts.txt 3847_A.bam
+featureCounts -T 12 -t CDS -g ID -a test2.gff -o counts.txt 3847_A.bam
 ```
+
+error message: 
+> featureCounts: input-files.c:2889: SAM_pairer_get_next_read_BIN: Assertion `l_name < 256' failed.'
+
+Try sorting and indexing bam files first
+
+```
+samtools sort 3847_A.bam > 3847_A_sorted.bam
+samtools index 3847_A_sorted.bam
+
+#run feature counts
+featureCounts -T 12 -t CDS -g ID -a test2.gff -o counts.txt 3847_A_sorted.bam
+```
+
+
+
+
