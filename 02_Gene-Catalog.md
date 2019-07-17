@@ -204,3 +204,11 @@ sed '/# .*/d' coords.gff > coords_for_featureCounts.gff
 featureCounts -T 12 -t CDS -g ID -a coords_for_featureCounts.gff -o counts.txt 3847_A_sorted.bam
 ```
 
+I believe I have the wrong mapping files, files were mapped to catalog with gene calls associated, gff coordinations file does not have correct names. Re-do mapping to non-annotated gene catalog: 
+
+Redo mapping template script:
+```
+lib=LIB;
+cp /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/qc/"$lib"_q2_ktrimmed.fq.gz ./;
+bbmap.sh in=${lib}_q2_ktrimmed.fq.gz ref=genes.fa covstats="$lib"_covstats out="$lib".bam scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr;
+```
