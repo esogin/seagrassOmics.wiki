@@ -1,7 +1,7 @@
 ## Gene Catalog Approach 
 ## Maggie Sogin 
 ## Created: May 19, 2019
-## Updated: July 15, 2019
+## Updated: July 19, 2019
 
 The goal of this approach is to created a gene catalog that can be used to map our libraries against in order to address the overall question: are there more sugar related genes inside then outside a seagrass meadow. 
 
@@ -212,3 +212,12 @@ lib=LIB;
 cp /opt/extern/bremen/symbiosis/sogin/Data/SedimentMG/processed_reads/libraries/library_3847/$lib/qc/"$lib"_q2_ktrimmed.fq.gz ./;
 bbmap.sh in=${lib}_q2_ktrimmed.fq.gz ref=genes.fa covstats="$lib"_covstats out="$lib".bam scafstats="$lib"_scafstats.txt statsfile="$lib"_stderr;
 ```
+
+* This wasn't the wrong mapping file program but really related to how feature counts is made. 
+
+I found this thread: 
+https://groups.google.com/forum/#!topic/subread/do5lV0OBJBk
+
+I reinstalled featureCounts (1.6.1) from the GitHub repo and tried to change the required line. 
+Update: still didn't not work. 
+
