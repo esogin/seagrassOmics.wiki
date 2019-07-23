@@ -20,6 +20,9 @@ reformat.sh in=clusters_rep_seq_500bp.fasta out=clusters_rep_seq_500bp_fixed.fas
 
 ##2. Call prodigal 
 
+```
+prodigal -i clusters_rep_seq_500bp.fasta -o genes/coords.gff  -a genes/orfs.faa  -p meta -d genes/genes.fa -f gff;
+```
 
 ##3. Annotate
 New idea for annotation pipeline: 
