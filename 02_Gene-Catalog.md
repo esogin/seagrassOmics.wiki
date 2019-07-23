@@ -221,3 +221,6 @@ https://groups.google.com/forum/#!topic/subread/do5lV0OBJBk
 I reinstalled featureCounts (1.6.1) from the GitHub repo and tried to change the required line. 
 Update: still didn't not work. 
 
+## Gene catalog is likely too big to work effectively with. This approach is reworked in 02B_gene catalog 2.0
+
+##END
