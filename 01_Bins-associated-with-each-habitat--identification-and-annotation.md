@@ -221,5 +221,5 @@ for (i in 1:length(files)){
 write.csv(asmsh, 'combined_antismash_annotations.csv')
 ```
 
-
-
+See R workbook for data analysis strategies. 
+02_bin annotation august2019.Rmd
